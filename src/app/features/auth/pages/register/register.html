@@ -1,0 +1,58 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="registration-form">
+  <h2>User Registration Form</h2>
+
+  <!-- Name Field -->
+  <mat-form-field >
+    <mat-label>Name</mat-label>
+    <mat-error>Name is required</mat-error>
+    <!-- Form Validation Messages -->
+    @if (userForm.controls.name.hasError('blank')){
+      <mat-error>Name cannot be only spaces</mat-error>
+    }
+    @if (userForm.controls.name.hasError('required')) { 
+          <mat-error>Name is required</mat-error>
+  } @else if (userForm.controls.name.hasError('minlength')) {
+    <mat-error>Make must be at least 1 characters</mat-error>
+    }
+    <input matInput formControlName="name" placeholder="e.g. Bob Marley" />
+  </mat-form-field>
+
+
+  <!-- Email Field -->
+  <mat-form-field>
+    <mat-label>Email</mat-label>
+    <mat-error>Email is required</mat-error>
+    <!-- Form Validation Messages -->
+    @if (userForm.controls.email.hasError('required')) { 
+          <mat-error>Email is required</mat-error>
+  }
+    <input matInput formControlName="email" placeholder="e.g. niceguy101@example.com" />
+  </mat-form-field>
+
+  <!-- Password Field -->
+  <mat-form-field>
+    <mat-label>Password</mat-label>
+    <!-- Form Validation Messages -->
+    @if (userForm.controls.password.hasError('required')) { 
+          <mat-error>Password is required</mat-error>
+  } @else if (userForm.controls.password.hasError('minlength')) {
+    <mat-error>Password must be atleast 6 characters or more</mat-error>
+    } @else if (userForm.controls.password.hasError('maxlength')) {
+    <mat-error>Password must be 64 characters or fewer</mat-error>
+    }
+    <input matInput formControlName="password" placeholder="e.g. Your favourite dog's name" />
+  </mat-form-field>
+
+  <!-- Action Buttons -->
+  @if (saveError(); as message) { <p role="alert">{{ message }}</p> }
+  <div class="button-group">
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Save User' }}
+    </button>
+    <a matButton routerLink="/">Cancel</a>
+  </div>
+  @if (saving()){ 
+    <mat-progress-bar mode="buffer" />
+  }
+
+</form>
