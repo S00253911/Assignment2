@@ -9,11 +9,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-appointment-form',
-  imports: [ReactiveFormsModule, RouterLink,MatButtonModule, MatFormFieldModule, MatInputModule, MatCardModule, MatProgressBarModule],
+  imports: [ReactiveFormsModule, RouterLink,MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCardModule, MatProgressBarModule],
   templateUrl: './appointment-form.html',
   styleUrl: './appointment-form.scss',
 })
@@ -24,6 +25,9 @@ export class AppointmentForm implements OnInit {
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
   readonly id = input<string>();  // note this is optional by default 
+// Uses signals to fetch patients and doctors from the service, with an initial empty array to avoid undefined errors before the data is loaded
+  patients = toSignal(this.appointmentService.getPatients(), { initialValue: [] });
+  doctors  = toSignal(this.appointmentService.getDoctors(), { initialValue: [] });
 
   saving = signal(false);
   saveError = signal<string | null>(null);
@@ -72,7 +76,7 @@ export class AppointmentForm implements OnInit {
 
     this.appointmentService.getAppointmentById(id).subscribe({
       next: (appointment) =>
-        this.appointmentForm.patchValue({ patient: appointment.patient?._id, date: appointment.date.toISOString() ,doctor: appointment.doctor?._id, time: appointment.time, reason: appointment.reason}),
+        this.appointmentForm.patchValue({ patient: appointment.patient?._id, date: String(appointment.date).slice(0, 10), doctor: appointment.doctor?._id, time: appointment.time, reason: appointment.reason }),
       error: (err: Error) => this.saveError.set(err.message),
     });
   }

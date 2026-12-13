@@ -6,8 +6,8 @@ export interface MedicalrecordModel {
 
 export interface MedicalRecord{
     _id: string;
-    patient?: Patient;
-    doctor?: Doctor;
+    patient?: Patient | null;
+    doctor?: Doctor | null;
     date: string;
     diagnosis?: string;
     treatment?: string;

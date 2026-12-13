@@ -6,15 +6,15 @@ export interface AppointmentModel {
 
 export interface Appointment{
     _id: string;
-    patient: Patient;
-    doctor: Doctor;
+    patient: Patient | null;
+    doctor: Doctor | null; // These are the actual objects, not just ID's
     date: Date;
     time: string;
     reason: string;
 }
 
 export interface CreateAppointmentDto{
-    patient: string;
+    patient: string; // These are ID's
     doctor: string;
     date: Date;
     time: string;

@@ -9,7 +9,7 @@ export interface Patient{
     lastName: string;
     age: number;
     eirCode?: string;
-    attendingDoctor?: Doctor
+    attendingDoctor?: Doctor 
 }
 
 export interface CreatePatientDto{

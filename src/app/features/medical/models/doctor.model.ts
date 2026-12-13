@@ -11,7 +11,7 @@ export interface Doctor{
     lastName: string;
     specialization: string;
     age: number;
-    attendingPatients?: Patient;
+    attendingPatients?: Patient | null;
 }
 
 export interface CreateDoctorDto{

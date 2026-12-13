@@ -1,23 +1,31 @@
 <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()" class="appointment-form">
   <h2>Appointment Form</h2>
 
- <!-- patient Field -->
-  <mat-form-field>
-    <mat-label>Patient:</mat-label>
-    @if (appointmentForm.controls.patient.hasError('required')){
-          <mat-error>Patient is required</mat-error>
+<!-- Patient Field -->
+<mat-form-field>
+  <mat-label>Patient</mat-label>
+  <mat-select formControlName="patient">
+    @for (p of patients(); track p._id) {
+      <mat-option [value]="p._id">{{ p.firstName }} {{ p.lastName }}</mat-option>
     }
-    <input matInput formControlName="patient" placeholder="e.g. Justin">
-   </mat-form-field> 
+  </mat-select>
+  @if (appointmentForm.controls.patient.hasError('required')) {
+    <mat-error>Patient is required</mat-error>
+  }
+</mat-form-field>
 
-  <!-- Doctor Field -->
-  <mat-form-field>
-    <mat-label>Doctor:</mat-label>
-    @if (appointmentForm.controls.doctor.hasError('required')){
-          <mat-error>Doctor is required</mat-error>
+<!-- Doctor Field -->
+<mat-form-field>
+  <mat-label>Doctor</mat-label>
+  <mat-select formControlName="doctor">
+    @for (d of doctors(); track d._id) {
+      <mat-option [value]="d._id">{{ d.firstName }} {{ d.lastName }}</mat-option>
     }
-    <input matInput formControlName="Doctor" placeholder="e.g. Mohammad">
-   </mat-form-field> 
+  </mat-select>
+  @if (appointmentForm.controls.doctor.hasError('required')) {
+    <mat-error>Doctor is required</mat-error>
+  }
+</mat-form-field>
   <!-- Date Field -->
  <mat-form-field>
     <mat-label>Date:</mat-label>
