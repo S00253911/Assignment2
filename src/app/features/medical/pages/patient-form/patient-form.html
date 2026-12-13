@@ -69,11 +69,17 @@
 
   
   <!-- Doctor Field -->
-   <mat-form-field>
-    <mat-label>Doctor</mat-label>
-    <mat-hint>Optional</mat-hint>
-    <input matInput formControlName="attendingDoctor" placeholder="e.g. Dr Houston">
-   </mat-form-field> 
+  <mat-form-field>
+  <mat-label>Doctor</mat-label>
+  <mat-select formControlName="attendingDoctor">
+    @for (d of doctors(); track d._id) {
+      <mat-option [value]="d._id">{{ d.firstName }} {{ d.lastName }}</mat-option>
+    }
+  </mat-select>
+  @if (patientForm.controls.attendingDoctor.hasError('required')) { 
+    <mat-error>Doctor is required</mat-error>
+  }
+</mat-form-field>
 
   <!-- Action Buttons -->
   @if (saveError(); as message) { <p role="alert">{{ message }}</p> }

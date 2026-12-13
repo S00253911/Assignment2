@@ -10,12 +10,13 @@ import { MatCard, MatCardModule } from '@angular/material/card';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { notBlank } from '../../../../shared/validators/not-blank.validator';
-
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MatSelectModule } from '@angular/material/select';
 
 
 @Component({
   selector: 'app-patient-form',
-  imports: [RouterLink,ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatCardModule, MatProgressBarModule],
+  imports: [RouterLink,ReactiveFormsModule, MatButtonModule,MatSelectModule ,MatFormFieldModule, MatInputModule, MatCardModule, MatProgressBarModule],
   templateUrl: './patient-form.html',
   styleUrl: './patient-form.scss',
 })
@@ -26,6 +27,8 @@ export class PatientForm implements OnInit{
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
   readonly id = input<string>();  // note this is optional by default
+
+  doctors  = toSignal(this.patientService.getDoctors(), { initialValue: [] });
 
   saving = signal(false);
   saveError = signal<string | null>(null)
