@@ -13,6 +13,7 @@ import { AppointmentForm } from './features/medical/pages/appointment-form/appoi
 import { MedicalrecordForm } from './features/medical/pages/medicalrecord-form/medicalrecord-form';
 import { MainPage } from './features/medical/pages/main-page/main-page';
 import { Register } from './features/auth/pages/register/register';
+import { LoginComponent } from './features/auth/pages/login/login';
 
 export const routes: Routes = [
     // DEFAULT ROUTE
@@ -101,6 +102,12 @@ export const routes: Routes = [
 {
     path: 'register',
     component: Register
+},
+
+// LOGIN ROUTE
+{
+    path: 'login',
+    component: LoginComponent
 }
 ];
 

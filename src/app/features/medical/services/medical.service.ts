@@ -9,6 +9,7 @@ import { CreateMedicalRecordDto, MedicalRecord, UpdateMedicalRecordDto } from '.
 import { catchError } from 'rxjs';
 import { App } from '../../../app';
 import { MedicalrecordCard } from '../pages/medicalrecord-card/medicalrecord-card';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -19,10 +20,10 @@ export class MedicalService {
  private http = inject(HttpClient) 
 
 // ENDPOINTS FOR EACH OF THE MODELS
- private patientApiUrl = 'http://localhost:3001/api/patient'; 
- private doctorApiUrl = 'http://localhost:3001/api/doctors'; 
- private appointmentApiUrl = 'http://localhost:3001/api/appointments'
- private medicalrecordsApiUrl = 'http://localhost:3001/api/medicalrecords'; 
+ private patientApiUrl = environment.apiUri + '/patient'; 
+ private doctorApiUrl = environment.apiUri + '/doctors'; 
+ private appointmentApiUrl = environment.apiUri + '/appointments'
+ private medicalrecordsApiUrl = environment.apiUri + '/medicalrecords'; 
 
  //  FUNCTIONS FOR PATIENTS
  getPatients(): Observable<Patient[]>{
